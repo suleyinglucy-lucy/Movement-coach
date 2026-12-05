@@ -40,13 +40,13 @@ python app.py --exercise sitstand --video data/final/sit_to_stand_final.mp4
 
 The application flips webcam frames for a natural mirror view but does not flip prerecorded videos.
 
-## Run the localhost upload UI
+## Run the localhost live webcam UI
 
 ```bash
 python web_app.py
 ```
 
-Then open `http://127.0.0.1:5000`. The local website lets you upload a recorded video, choose the exercise, enter the manual repetition count, run the analysis, and download the frame-level CSV. The manual count is the ground-truth label used for evaluation; it is not used to train MediaPipe.
+Then open `http://127.0.0.1:5000`. The home page now supports live browser-camera feedback: click `Start camera`, allow camera access, choose an exercise, and perform the movement. The recorded-video section remains available for repeatable evaluation. The manual count is the ground-truth label used for evaluation; it is not used to train MediaPipe.
 
 ## Evaluation protocol
 
