@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Analysis result</title>
+<style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 24px;background:#f6f7fb;color:#172033}.card{background:white;padding:24px;border-radius:16px;box-shadow:0 4px 20px #0001;margin-bottom:20px}.metric{font-size:34px;font-weight:700;color:#2563eb}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}a{color:#2563eb}</style></head>
+<body><div class="card"><h1>Analysis result</h1><p>Exercise: <b>{{ exercise }}</b></p><div class="metric">{{ detected }} repetitions detected</div>{% if manual %}<p>Manual count: <b>{{ manual }}</b> &nbsp; Difference: <b>{{ difference }}</b></p>{% endif %}<p><a href="/download/{{ csv_name }}">Download analysis CSV</a> · <a href="/">Analyze another video</a></p></div>
+<div class="card"><h2>Recent frames</h2><table><tr>{% for key in rows[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr>{% for row in rows %}<tr>{% for value in row.values() %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</table></div></body></html>
+
