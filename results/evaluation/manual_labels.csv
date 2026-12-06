@@ -3,6 +3,7 @@ knee_dev_01.mov,knee,development,5,normal,Manual count supplied by demonstrator
 knee_dev_02.mov,knee,development,7,normal,Manual count supplied by demonstrator
 sitstand_dev_01.mov,sitstand,development,5,normal,Manual count supplied by demonstrator
 sitstand_dev_02.mov,sitstand,development,7,normal,Manual count supplied by demonstrator
+sitstand_dev_03.mov,sitstand,development,4,normal,Manual count supplied by demonstrator; camera-distance variation exposes tracking limitation
 shoulder_dev_01.mov,shoulder,development,5,normal,Manual count supplied by demonstrator
 shoulder_dev_02.mov,shoulder,development,8,normal,Manual count supplied by demonstrator
 knee_test_01.mov,knee,final,,normal,
