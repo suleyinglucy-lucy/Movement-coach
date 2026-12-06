@@ -39,9 +39,9 @@ class KneeExtensionCounter:
             self.last_hold_seconds = 0.0
             message = "Extend your knee"
         elif smooth_angle >= self.extend_threshold:
-            if self.state in ("unknown", "bent"):
+            if self.state in ("unknown", "bent") or self.hold_started_at is None:
                 self.state = "extended"
-                self.hold_started_at = self.hold_started_at or now
+                self.hold_started_at = now
             self.last_hold_seconds = now - self.hold_started_at
             message = "Good extension - hold" if self.last_hold_seconds < self.hold_seconds else "Hold completed"
         else:
