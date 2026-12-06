@@ -55,3 +55,5 @@ Use separate `data/development/` and `data/final/` recordings. Tune thresholds u
 This is an engineering feasibility prototype, not a clinical device. Test only with a consenting adult demonstrator and do not use it as medical advice.
 
 See [evaluation_plan.md](evaluation_plan.md) for the minimal development/final-test recording plan. Development recordings are used to tune thresholds; final recordings are held out for evaluation. The pretrained MediaPipe model is not retrained.
+
+See [evaluation_report.md](evaluation_report.md) for the pilot results and limitations.
