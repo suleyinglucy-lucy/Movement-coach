@@ -54,32 +54,49 @@ class KneeExtensionCounter:
 
 
 class SitToStandCounter:
-    # Initial calibration from the current sit-to-stand development recording.
-    # These values are prototype thresholds, not clinical limits.
-    def __init__(self, down_threshold=0.50, up_threshold=0.42):
+    # Initial calibration across the two sit-to-stand development recordings.
+    # The short smoothing/debounce prevents single-frame pose jitter from
+    # changing state. These values are prototype thresholds, not clinical limits.
+    def __init__(self, down_threshold=0.52, up_threshold=0.52, min_state_frames=3):
         self.down_threshold = down_threshold
         self.up_threshold = up_threshold
+        self.min_state_frames = min_state_frames
         self.state = "unknown"
         self.repetitions = 0
         self.last_ratio = None
         self.last_state_change = None
+        self.ratio_history = deque(maxlen=3)
+        self.pending_state = None
+        self.pending_frames = 0
 
     def update(self, ratio: float | None, now: float | None = None) -> dict:
         now = time.monotonic() if now is None else now
         if ratio is None:
             return self.snapshot("Tracking unreliable")
         self.last_ratio = ratio
+        self.ratio_history.append(ratio)
+        smooth_ratio = sum(self.ratio_history) / len(self.ratio_history)
 
-        if ratio >= self.down_threshold:
-            if self.state == "standing":
-                self.repetitions += 1
-            self.state = "sitting"
+        target_state = None
+        if smooth_ratio >= self.down_threshold:
+            target_state = "sitting"
             message = "Stand up"
-        elif ratio <= self.up_threshold:
-            self.state = "standing"
+        elif smooth_ratio <= self.up_threshold:
+            target_state = "standing"
             message = "Good - sit down slowly"
         else:
             message = "Keep moving"
+
+        if target_state is not None:
+            if target_state == self.pending_state:
+                self.pending_frames += 1
+            else:
+                self.pending_state = target_state
+                self.pending_frames = 1
+            if self.pending_frames >= self.min_state_frames and target_state != self.state:
+                if target_state == "sitting" and self.state == "standing":
+                    self.repetitions += 1
+                self.state = target_state
 
         self.last_state_change = now
         return self.snapshot(message)
