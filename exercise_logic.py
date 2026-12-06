@@ -7,7 +7,10 @@ from collections import deque
 
 
 class KneeExtensionCounter:
-    def __init__(self, bend_threshold=120.0, extend_threshold=155.0, hold_seconds=2.0):
+    # Initial calibration from the current development recording. These are
+    # prototype thresholds, not clinical limits, and should be frozen before
+    # collecting the final test recording.
+    def __init__(self, bend_threshold=135.0, extend_threshold=150.0, hold_seconds=2.0):
         self.bend_threshold = bend_threshold
         self.extend_threshold = extend_threshold
         self.hold_seconds = hold_seconds

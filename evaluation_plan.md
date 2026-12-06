@@ -3,8 +3,9 @@
 ## Current status
 
 - `data/development/knee_dev_01.mov` is the only development recording currently available.
-- The current rule-based analyzer processed 405 frames and detected 2 knee-extension repetitions.
-- This is an initial baseline result, not a final accuracy result.
+- The original rule-based baseline processed 405 frames and detected 2 knee-extension repetitions.
+- After comparing against the manual label of 5 repetitions, the knee thresholds were calibrated to 135° (bent) and 150° (extended).
+- Replaying the extracted angle stream with the calibrated counter gives 5 repetitions. This remains a single-person development result, not a final accuracy result.
 - The demonstrator must first enter the true manual count; only then should thresholds be adjusted.
 
 ## Workflow
