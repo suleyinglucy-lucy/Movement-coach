@@ -8,6 +8,7 @@ shoulder_dev_01.mov,shoulder,development,5,normal,Manual count supplied by demon
 shoulder_dev_02.mov,shoulder,development,8,normal,Manual count supplied by demonstrator
 knee_test_01.mov,knee,final,5,normal,System detected 6; over-count of 1
 sitstand_test_01.mov,sitstand,final,5,normal,System detected 6; over-count of 1
+shoulder_test_01.mov,shoulder,final,5,normal,System detected 3; under-count of 2
 knee_test_01.mov,knee,final,,normal,
 sitstand_test_01.mov,sitstand,final,,normal,
 shoulder_test_01.mov,shoulder,final,,normal,
