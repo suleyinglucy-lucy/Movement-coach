@@ -2,6 +2,8 @@
 __pycache__/
 models/*.task
 results/*.csv
+results/evaluation/*_analysis.csv
 data/**/*.mp4
 data/**/*.mov
+*.mov
 .DS_Store

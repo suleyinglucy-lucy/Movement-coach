@@ -1,0 +1,7 @@
+video,exercise,set_type,manual_reps,condition,notes
+knee_dev_01.mov,knee,development,,normal,Confirm the manual count before using this file
+sitstand_dev_01.mov,sitstand,development,,normal,
+shoulder_dev_01.mov,shoulder,development,,normal,
+knee_test_01.mov,knee,final,,normal,
+sitstand_test_01.mov,sitstand,final,,normal,
+shoulder_test_01.mov,shoulder,final,,normal,

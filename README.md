@@ -53,3 +53,5 @@ Then open `http://127.0.0.1:5000`. The home page now supports live browser-camer
 Use separate `data/development/` and `data/final/` recordings. Tune thresholds using development recordings, then leave them unchanged for final recordings. Manually record repetition counts and several reference joint-angle measurements. Compare them with `results/session_log.csv`.
 
 This is an engineering feasibility prototype, not a clinical device. Test only with a consenting adult demonstrator and do not use it as medical advice.
+
+See [evaluation_plan.md](evaluation_plan.md) for the minimal development/final-test recording plan. Development recordings are used to tune thresholds; final recordings are held out for evaluation. The pretrained MediaPipe model is not retrained.
