@@ -4,10 +4,12 @@
 
 - `data/development/knee_dev_01.mov` is the only development recording currently available.
 - `data/development/sitstand_dev_01.mov` is now available as the second development recording.
+- `data/development/shoulder_dev_01.mov` is now available as the third development recording.
 - The original rule-based baseline processed 405 frames and detected 2 knee-extension repetitions.
 - After comparing against the manual label of 5 repetitions, the knee thresholds were calibrated to 135° (bent) and 150° (extended).
 - Replaying the extracted angle stream with the calibrated counter gives 5 repetitions. This remains a single-person development result, not a final accuracy result.
 - The initial sit-to-stand run detected 4 repetitions; after calibrating the down threshold from 0.58 to 0.50, replaying its extracted body-ratio stream gives 5 repetitions.
+- The initial shoulder-raise run detected 4 repetitions; after calibrating the down/up thresholds to 45°/120°, replaying its extracted angle stream gives 5 repetitions.
 - The demonstrator must first enter the true manual count; only then should thresholds be adjusted.
 
 ## Workflow
@@ -26,6 +28,7 @@
 |---|---|---|
 | `data/development/knee_dev_01.mov` | seated knee extension | development/calibration |
 | `data/development/sitstand_dev_01.mov` | sit-to-stand | development/calibration |
+| `data/development/shoulder_dev_01.mov` | standing shoulder raise | development/calibration |
 | `data/final/knee_test_01.mov` | seated knee extension | final test |
 | `data/final/sitstand_test_01.mov` | sit-to-stand | final test |
 | `data/final/shoulder_test_01.mov` | standing shoulder raise | final test |

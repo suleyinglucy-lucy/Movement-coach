@@ -89,7 +89,9 @@ class SitToStandCounter:
 
 
 class ShoulderRaiseCounter:
-    def __init__(self, down_threshold=65.0, up_threshold=125.0):
+    # Initial calibration from the current shoulder-raise development
+    # recording. These are prototype thresholds, not clinical limits.
+    def __init__(self, down_threshold=45.0, up_threshold=120.0):
         self.down_threshold = down_threshold
         self.up_threshold = up_threshold
         self.state = "unknown"

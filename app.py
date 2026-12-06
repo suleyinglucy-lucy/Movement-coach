@@ -83,16 +83,20 @@ def sitstand_measurement(landmarks):
 def shoulder_measurement(landmarks):
     left_ids = (LANDMARK.LEFT_SHOULDER, LANDMARK.LEFT_ELBOW, LANDMARK.LEFT_WRIST)
     right_ids = (LANDMARK.RIGHT_SHOULDER, LANDMARK.RIGHT_ELBOW, LANDMARK.RIGHT_WRIST)
-    side = "left" if average_visibility(landmarks, left_ids) >= average_visibility(landmarks, right_ids) else "right"
-    ids = left_ids if side == "left" else right_ids
-    confidence = average_visibility(landmarks, ids)
-    if confidence < 0.5:
-        return None, None, confidence
-    shoulder = (landmarks[ids[0]].x, landmarks[ids[0]].y)
-    wrist = (landmarks[ids[2]].x, landmarks[ids[2]].y)
-    # Elevation is measured from the downward vertical: arm at the side ~= 0°,
-    # horizontal ~= 90°, and overhead approaches 180°.
-    angle = calculate_angle((shoulder[0], shoulder[1] + 1.0), shoulder, wrist)
+    candidates = []
+    for ids in (left_ids, right_ids):
+        confidence = average_visibility(landmarks, ids)
+        if confidence < 0.5:
+            continue
+        shoulder = (landmarks[ids[0]].x, landmarks[ids[0]].y)
+        wrist = (landmarks[ids[2]].x, landmarks[ids[2]].y)
+        angle = calculate_angle((shoulder[0], shoulder[1] + 1.0), shoulder, wrist)
+        candidates.append((angle, confidence))
+    if not candidates:
+        return None, None, 0.0
+    # For bilateral raises, use the more elevated reliable arm. This prevents
+    # a visibility change between left and right from creating angle jumps.
+    angle, confidence = max(candidates, key=lambda item: item[0])
     shoulder_x = (landmarks[LANDMARK.LEFT_SHOULDER].x + landmarks[LANDMARK.RIGHT_SHOULDER].x) / 2
     hip_x = (landmarks[LANDMARK.LEFT_HIP].x + landmarks[LANDMARK.RIGHT_HIP].x) / 2
     torso_height = abs((landmarks[LANDMARK.LEFT_SHOULDER].y + landmarks[LANDMARK.RIGHT_SHOULDER].y) / 2 -
