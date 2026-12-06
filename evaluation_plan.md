@@ -14,6 +14,7 @@
 - The first sit-to-stand run initially detected 4 repetitions. A 3-frame smoothing/debounce rule calibrated across both development videos now gives 5 repetitions on the first and 7 on the second.
 - The third sit-to-stand development video produced 3 repetitions against a manual count of 4. Thresholds that fit this recording alone reduce performance on the first two, so this is recorded as a camera-distance/tracking limitation rather than a global parameter change.
 - The knee final test video had a manual count of 5 and a system count of 6, an over-count of 1. No parameter changes were made after seeing this final-test result.
+- The sit-to-stand final test video had a manual count of 5 and a system count of 6, an over-count of 1. No parameter changes were made after seeing this final-test result.
 - The initial shoulder-raise run detected 4 repetitions; after calibrating the down/up thresholds to 45°/120°, replaying its extracted angle stream gives 5 repetitions.
 - The second shoulder development video was then evaluated without changing parameters: system count 8, manual count 8.
 - The demonstrator must first enter the true manual count; only then should thresholds be adjusted.
