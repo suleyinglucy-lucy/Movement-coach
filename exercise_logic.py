@@ -54,7 +54,9 @@ class KneeExtensionCounter:
 
 
 class SitToStandCounter:
-    def __init__(self, down_threshold=0.58, up_threshold=0.42):
+    # Initial calibration from the current sit-to-stand development recording.
+    # These values are prototype thresholds, not clinical limits.
+    def __init__(self, down_threshold=0.50, up_threshold=0.42):
         self.down_threshold = down_threshold
         self.up_threshold = up_threshold
         self.state = "unknown"
