@@ -7,7 +7,7 @@ Local proof-of-concept for webcam/video feedback during physical-therapy exercis
 - **Source code:** this repository
 - **Evaluation report:** [evaluation_report.md](evaluation_report.md)
 - **Evaluation plan:** [evaluation_plan.md](evaluation_plan.md)
-- **Presentation slides:** [AI_Movement_Coach_Evaluation_v3.pptx](deliverables/AI_Movement_Coach_Evaluation_v3.pptx)
+- **Google Slides presentation:** [View the presentation](https://docs.google.com/presentation/d/1APGFnvID5mm5P51hD7nlXygnrLvO_E_y6IUClq854As/edit?slide=id.h2bc80ba61327cfb7_3_17#slide=id.h2bc80ba61327cfb7_3_17)
 - **Manual labels:** [results/evaluation/manual_labels.csv](results/evaluation/manual_labels.csv)
 - **Development, final test, and live demo videos:** [Google Drive video folder](https://drive.google.com/drive/folders/1v0ttVxLA3jbnvT9lca6q2i2rcTv8ZcIn)
 
