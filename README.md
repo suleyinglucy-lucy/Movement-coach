@@ -2,6 +2,17 @@
 
 Local proof-of-concept for webcam/video feedback during physical-therapy exercises.
 
+## Submission materials
+
+- **Source code:** this repository
+- **Evaluation report:** [evaluation_report.md](evaluation_report.md)
+- **Evaluation plan:** [evaluation_plan.md](evaluation_plan.md)
+- **Presentation slides:** [AI_Movement_Coach_Evaluation_v3.pptx](deliverables/AI_Movement_Coach_Evaluation_v3.pptx)
+- **Manual labels:** [results/evaluation/manual_labels.csv](results/evaluation/manual_labels.csv)
+- **Development, final test, and live demo videos:** [Google Drive video folder](https://drive.google.com/drive/folders/1v0ttVxLA3jbnvT9lca6q2i2rcTv8ZcIn)
+
+The Google Drive folder contains the labeled development/final recordings and the final live-demo recording. Video labels are documented in `manual_labels.csv`; the labels include exercise, split, manual repetition count, and evaluation notes. Videos are kept outside GitHub because they are large and may contain identifiable participant images. Only consented recordings should be shared.
+
 ## What this is
 
 This is a local Python application. It can either:
@@ -57,3 +68,11 @@ This is an engineering feasibility prototype, not a clinical device. Test only w
 See [evaluation_plan.md](evaluation_plan.md) for the minimal development/final-test recording plan. Development recordings are used to tune thresholds; final recordings are held out for evaluation. The pretrained MediaPipe model is not retrained.
 
 See [evaluation_report.md](evaluation_report.md) for the pilot results and limitations.
+
+## Final submission checklist
+
+- [ ] Run the localhost live demo and record the demonstration.
+- [ ] Upload the live-demo video to the shared Google Drive folder.
+- [ ] Upload the development and final test videos to the shared Google Drive folder.
+- [ ] Confirm that the shared video folder is viewable by the instructor.
+- [ ] Confirm that all videos are from consenting demonstrators.
